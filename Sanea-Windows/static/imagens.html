@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sanea · Acervo</title>
+  <link rel="stylesheet" href="/static/interface.css">
+  <link rel="icon" href="/static/gota.svg">
+</head>
+<body>
+  {% include "nav.html" %}
+
+  <main class="photos">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">PIBIC · Saneamento</span>
+        <h1>Acervo de imagens</h1>
+        <p>As capturas que você escolheu ficam na pasta imagens-pibic-esgotos do Sanea.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="heading">
+        <h2>{{ total }} {{ 'imagem salva' if total == 1 else 'imagens salvas' }}</h2>
+        <a class="reload" href="/imagens">Atualizar acervo</a>
+      </div>
+
+      {% if files %}
+        <div class="collection">
+          {% for uid in files %}
+            <a href="/imagens/{{ uid }}.webp" target="_blank" rel="noopener">
+              <img loading="lazy" src="/imagens/{{ uid }}.webp" alt="Ampliar captura {{ (page-1)*12+loop.index }}">
+            </a>
+          {% endfor %}
+        </div>
+
+        {% if pages > 1 %}
+          <div class="actions">
+            {% if page > 1 %}
+              <a href="?pagina={{ page-1 }}">Anterior</a>
+            {% endif %}
+            Página {{ page }} de {{ pages }}
+            {% if page < pages %}
+              <a href="?pagina={{ page+1 }}">Próxima</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% else %}
+        <p>Depois de analisar um vídeo, vá até <strong>Revise as imagens</strong>, marque as capturas que quiser e clique em <strong>Salvar na pasta</strong>.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

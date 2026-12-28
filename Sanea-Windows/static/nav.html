@@ -1,0 +1,24 @@
+<header>
+  <nav aria-label="Navegação principal">
+    <a class="brand" href="/">
+      <span class="logo" aria-hidden="true">≈</span>Sanea
+    </a>
+
+    <div class="pages">
+      <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>
+        Analisar vídeo
+      </a>
+      <a
+        href="/imagens"
+        {% if request.path == "/" %}target="_blank" rel="noopener"{% endif %}
+        {% if request.path == '/imagens' %}aria-current="page"{% endif %}
+      >
+        Acervo
+      </a>
+    </div>
+
+    <a class="navlink" href="/#guia">Como funciona</a>
+
+    <span class="local"><i></i> Processamento local</span>
+  </nav>
+</header>

@@ -1,0 +1,57 @@
+# Local Python environments and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+node_modules/
+
+# Downloaded model assets and incomplete transfers
+/model/
+*.onnx
+*.part
+*.ytdl
+
+# Private captures, import history and exports
+/imagens-pibic-esgotos/
+/dados/
+*.sqlite*
+*.db
+*.db-*
+*.zip
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.jpg
+*.jpeg
+*.png
+*.webp
+capturas.csv
+revisao.json
+relatorio.json
+
+# Machine-specific settings, credentials and logs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cookies*.txt
+*.log
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local snapshots
+/backup-*/
+/app-antes-*.py
+*.bak
+*.tmp
